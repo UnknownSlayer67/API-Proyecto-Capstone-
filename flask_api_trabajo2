@@ -1,0 +1,32 @@
+flask_api_trabajo2
+│
+└── app.py
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+# Ruta GET /info
+@app.route('/info', methods=['GET'])
+def info():
+    return jsonify({
+        "nombre_app": "API Proyecto Capstone",
+        "version": "1.0",
+        "descripcion": "Servidor Flask con arquitectura Cliente/Servidor y REST API"
+    })
+
+# Ruta POST /mensaje
+@app.route('/mensaje', methods=['POST'])
+def mensaje():
+    data = request.get_json()
+
+    if not data or 'mensaje' not in data:
+        return jsonify({
+            "error": "No se recibió el mensaje correctamente"
+        }), 400
+
+    return jsonify({
+        "respuesta": f"Mensaje recibido: {data['mensaje']}"
+    })
+
+if __name__ == '__main__':
+    app.run(debug=True)
